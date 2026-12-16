@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upvise photo renamer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain tool sheet. IDEA: an engineering datasheet for one tool. PICTURE: the bookmark button itself, large. COLOUR/TYPE: cobalt strip, white, black; Space Grotesk + Inter. LAYOUT: title strip, big button, numbered steps. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#111,#e9ecf5);--zone:light-dark(#eef2ff,#141a2e);--co:#1240e0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1000px;margin:auto}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:var(--co);color:#fff}.top h1{font-size:clamp(32px,5vw,48px)}.top p{margin:.5em 0 0;max-width:60ch;opacity:.92}</style>
+<header class="top"><div class="band"><h1>Upvise photo renamer</h1><p>One bookmark that renames every photo on an Upvise form at once, using the same save as Upvise's own Name box.</p></div></header>
+<style>.grab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--zone);border-radius:10px;padding:24px}
+.bm{display:inline-flex;align-items:center;gap:10px;font:600 20px "Space Grotesk",sans-serif;background:var(--co);color:#fff;text-decoration:none;padding:18px 26px;border-radius:8px;cursor:grab;box-shadow:0 6px 18px rgba(18,64,224,.35)}
+.bm:active{cursor:grabbing}button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 18px;border-radius:6px;border:1px solid var(--co);background:transparent;color:inherit;cursor:pointer}
+button:focus-visible,.bm:focus-visible{outline:3px solid #ff5c8a;outline-offset:3px}#msg{margin-left:10px;font-size:14px}
+@media(max-width:600px){.grab{grid-template-columns:1fr}}</style>
+<section class="band"><div class="grab"><div><a class="bm" id="bm" href="javascript:fetch(&#x27;https://gist.githubusercontent.com/vitor91/716e9c9fe9acb2d721ffac283f55be12/raw/upvise-photo-renamer.js?&#x27;+Date.now()).then(r=&gt;r.text()).then(eval);void 0" onclick="event.preventDefault()">📷 Rename photos</a></div>
+<div><b>Drag this button onto your bookmarks bar.</b><br>Can't see the bar? Press <b>Ctrl+Shift+B</b> in Chrome first.<div style="margin-top:12px"><button id="cp">Copy bookmark code</button><span id="msg"></span></div></div></div></section>
+<style>ol{padding-left:1.3em;max-width:70ch}li{margin:.55em 0}h2{font-size:24px;margin-bottom:.4em}.note{border-left:4px solid var(--co);padding:6px 14px;background:var(--zone);max-width:70ch}</style>
+<section class="band" style="padding-top:0">
+<h2>Using it</h2>
+<ol><li>Open the form in Upvise (view or edit mode). If an old version of the button is on your bar, delete it and drag this one.</li>
+<li>Click <b>Rename photos</b>. A panel lists every photo with a thumbnail, grouped by section. Click a thumbnail to jump to that photo on the form.</li>
+<li>Tick <b>No number</b> on any photo that shouldn't be numbered, such as the first photo of a pour report. Plan photos ("Pour 05 (…)") are ticked automatically.</li>
+<li><b>Number only</b> puts the running number in front of every photo's current name and corrects any number already there. With photo 2 already named "5) Photo 4/12/26 05:45:53", it becomes "2) Photo 4/12/26 05:45:53". Photos ticked No number lose any number they had.</li>
+<li>Start typing a caption: matching captions from that section's list pop up (words can be in any order). Use <b>↑ ↓</b> to choose and <b>Enter</b> to fill it in — the cursor jumps to the next photo. Enter with nothing chosen keeps what you typed and moves on. <b>▾</b> shows the whole list; <b>✕</b> deletes a caption from it. Each section has its own list (Pre-Pour and Pour kept apart), preloaded from your Excel template, and new captions you save are added automatically.</li>
+<li><b>💡 Suggestions:</b> under each box are up to 3 suggested captions (best first), learned from earlier forms of the same type — the same question and photo position, with your current job weighted most. Click one, or press <b>Enter</b> in an empty box for the first, and the cursor jumps to the next photo. <b>Fill empty with suggestions</b> fills every empty box at once so you only fix what's wrong. It keeps learning: every caption you save becomes part of the history.</li>
+<li>Drag the panel by its title bar to move it; drag its bottom-right corner to resize. It remembers where you left it.</li>
+<li><b>Save captions</b> saves the captions you typed or pasted (one per line under <b>Paste all captions</b>). With <b>Add numbering</b> ticked, they get the same running number. Blank boxes are left as they are.</li>
+<li>Click the bookmark again or ✕ to close.</li></ol>
+<h2 style="margin-top:1.2em">If dragging doesn't work</h2>
+<ol><li>Press <b>Copy bookmark code</b> above.</li><li>In Chrome press <b>Ctrl+D</b>, then <b>More…</b>, name it "Rename photos", and paste into the <b>URL</b> box. Save.</li></ol>
+<p class="note">Your caption lists are kept in this Chrome on this computer. It only changes photo names. It doesn't touch comments, toggles or submit anything.</p>
+</section>
+<script>{const b=document.getElementById('bm'),m=document.getElementById('msg');document.getElementById('cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.getAttribute('href'));m.textContent='Copied ✓'}catch(e){m.textContent='Copy blocked — drag the button instead.'}});}</script>
+<h3>On an Android phone</h3>
+<ol><li>Open this page on the phone (Claude app or claude.ai) and tap <b>Copy phone code</b>.</li>
+<li>In Chrome on the phone: ⋮ → Bookmarks → Mobile bookmarks → <b>rename</b> → ⋮ → Edit.</li>
+<li>Tap the URL box, select all, delete, then long-press → <b>Paste</b>. Tap ← to save.</li>
+<li>To use it: open the form on s3.upvise.com in Chrome, tap the address bar, type <b>rename</b> and tap the ★ bookmark suggestion.</li></ol>
+<p><textarea id="ph" readonly style="width:100%;height:70px;font:12px monospace">javascript:fetch(&#x27;https://gist.githubusercontent.com/vitor91/716e9c9fe9acb2d721ffac283f55be12/raw/upvise-photo-renamer.js?&#x27;+Date.now()).then(r=&gt;r.text()).then(eval);void 0</textarea><br><button id="cpp" style="padding:10px 16px;font-size:15px">Copy phone code</button> <span id="okp"></span></p>
+<p style="color:#666;font-size:13px">The phone code is short and loads the latest renamer from your secret gist each time, so it never needs reinstalling.</p>
+<script>document.getElementById('cpp').onclick=function(){var t=document.getElementById('ph');t.select();t.setSelectionRange(0,99999);var done=function(){document.getElementById('okp').textContent='Copied ✓'};if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand('copy');done()});else{document.execCommand('copy');done()}};</script>
+</body></html>
